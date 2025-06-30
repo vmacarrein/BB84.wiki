@@ -3,13 +3,7 @@ BB84
 1-	Breve historia de la encriptación  
 
 Desde la antigüedad era muy importante mantener a terceros fuera de la comunicación entre dos puntos. Hace más de 2600 años atrás los Hebreos utilizaban codificación por sustitución para mantener seguras las comunicaciones, las dos puntas compartían el método de sustitución y se enviaba el mensaje codificado. Cualquiera que interceptara el mensaje en el camino no entendería el mensaje sin conocer el método de sustitución. 
-
-
-
-
  Los griegos utilizaban cifrados por transposición, con la excítala (una varilla en la cual se enrollada un cuero en donde se escribía el mensaje, el diámetro de esta varilla era la clave para desencriptar el mensaje, se enviaba el listón y la dos puntas conocían de ante mano el diámetro del bastón.
-
- 
 
 
 
