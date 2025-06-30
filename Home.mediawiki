@@ -1,0 +1,84 @@
+BB84
+
+1-	Breve historia de la encriptación  
+
+Desde la antigüedad era muy importante mantener a terceros fuera de la comunicación entre dos puntos. Hace más de 2600 años atrás los Hebreos utilizaban codificación por sustitución para mantener seguras las comunicaciones, las dos puntas compartían el método de sustitución y se enviaba el mensaje codificado. Cualquiera que interceptara el mensaje en el camino no entendería el mensaje sin conocer el método de sustitución. 
+
+
+
+
+ Los griegos utilizaban cifrados por transposición, con la excítala (una varilla en la cual se enrollada un cuero en donde se escribía el mensaje, el diámetro de esta varilla era la clave para desencriptar el mensaje, se enviaba el listón y la dos puntas conocían de ante mano el diámetro del bastón.
+
+ 
+
+
+
+2-	Actualidad de la tecnología 
+El concepto de protección de la comunicación no ha cambiado drásticamente. Se comparte un código, para la codificación y la decodificación. De alguna forma, previa y segura se comparte este código o proceso. 
+
+Esta forma de encriptación es simétrica, el mismo código se usa para encriptar y desencriptar, y el concepto no ha cambiar en la actualidad. El problema con este tipo de encriptación es que hay que compartir el código o llave antes de la comunicación de una forma segura evitando que terceros tengan acceso. 
+
+Para la comunicación digital también se utilizan encriptación simétrica, pero con procesos digitales, el más extendido actualmente y considerado seguro es AES (Advanced Encryption Standard), que tiene llaves de hasta 256 bits de largo . 
+
+En el mundo físico, este procedimiento no sería muy dificultoso, las partes solo se tendrían que encontrar en algún lugar seguro e intercambiar estas llaves. En la actualidad de las comunicaciones digitales, este procedimiento de intercambio de llaves no es muy eficiente, el método ideal es ocupar el mismo canal de comunicación para el intercambio de las llaves simetricas.  En el proceso de intercambio digital de la llave, esta podría ser interceptada por un tercero y utilizada para desencriptar los mensajes posteriores. 
+Para evitar este problema, se utiliza la encriptación asimétrica, entre las más utilizadas están el RSA (Rivest, Shamir y Adleman), Diffie-Hellman y Curvas elípticas (ECC).  Básicamente los algoritmos asimétricos utilizan una llave para encriptar y otra diferente para desencriptar, por lo general, se utiliza una llave publica para encriptar y otra llave privada para la desencriptación. 
+Este  tipo de algoritmos son más seguros a la hora del intercambio de llaves, pero requieren más recursos, así que por lo general se utilizan solo para la transmisión de llaves simétricas, luego toda la comunicación se lleva a cabo encriptando simétricamente. 
+
+
+En 1994, el matemático Peter Shor desarrollo un algoritmo de computación cuántica que permitía factorizar números enteros grandes de manera eficiente. Esto es clave para obtener la relación entre las claves públicas y privadas. 
+
+ 
+
+
+El algoritmo de Shor fue comprobado en el 2001 por  investigadores de IBM Research-Almaden en San José, California, quienes utilizaron una  computadora cuántica de resonancia magnética nuclear de estado líquido, para factorizar con éxito el número 15 . https://arxiv.org/pdf/quant-ph/0112176
+
+
+3-	Solución cuántica
+Otro método de distribución de llaves, que no se ve afectado por el algoritmos de Shor y es protegido por las leyes de la mecánica cuántica es el protocolo BB84.
+
+El protocolo BB84, también conocido como protocolo Bennett-Burtsy-Brassard, fue propuesto por primera vez en 1984 por Charles H. Bennett y Gilles Brassard (Bennett & Brassard, 1984). Este protocolo de distribución de claves cuánticas (QKD) se basa en los principios de la mecánica cuántica y permite que dos partes compartan de forma segura una clave secreta a través de un canal de comunicación inseguro.
+
+   Gilles Brassard
+  Charles H. Bennett
+
+
+
+
+Como funciona?
+
+1-	Alicia envia una secuencia aleatoria de photones en diferente polarizaciones.  
+|-|\\|//|-|/\|//|\\
+2-	Bob Mide los fotones utilizando ejes aleatorios. 
++x++xx+xx++x+++xxxx
+3-	Bob mide los resultados.
+|/|-\|//|/||-//\\ 
+4-	Bob reporta que ejes utilizo:
+ +x++xx+xx++x+++xxxx
+5-	Alicia informa cuales esta correctos:
++ +   x  +x + x  ++ 
+6-	Cofirma con esto cuales son los fotones que concuerdan (si no hay intercepción de un tercero).
+ ||.  /. |/| / \\
+7-	Se puede obtener los valores en bit de los fotones:
+ 1 1  0. 1010 11
+8-	Para verificar que alguien no haya interceptado ningún foton, Alicia anuncia la paridad de una parte aleatoria de los bits y Bob verifica que son correctos.
+ 1 1  0 1010 11   “Par” “OK”.  
+ 1 1  0 1010 11 “Inpar ” “OK”
+
+9-	Quedan entonces los bit remanentes como la llave secreta compartida. 
+ 0101011
+
+
+
+
+
+4-	Laboratorio simplificado
+
+Para simplificar el laboratorio no se utilizara la polarización para definir el 1 y 0. 
+Puede ver el lab en la siguiente dirección:
+
+
+https://youtu.be/jtqogwamswA?feature=shared
+
+
+
+
